@@ -725,6 +725,18 @@ dialog{border:0;padding:0;width:min(470px,calc(100% - 26px));max-height:calc(100
 #approach .approach-panel h3{font-size:25px;margin-bottom:12px}
 #approach .approach-panel p{font-size:15px;line-height:1.5}
 }
+#contact.question-letter{padding:clamp(36px,6vw,80px) 18px;background:#85442d;color:#fff7eb}
+.question-inner{max-width:620px;margin-inline:auto}
+.question-sheet{padding:clamp(23px,5vw,48px);background:#f7f1e6;color:#302f27;border-radius:3px 3px 20px 3px;box-shadow:0 5px 13px #51271933}
+#contact .question-sheet h2{font-size:clamp(2rem,7.8vw,3.8rem);line-height:1.04;color:#302f27}
+.question-sheet h2 em{display:block;color:#80442f}
+.question-intro{font:italic 1.25rem/1.3 Georgia,serif;color:#624630;margin:18px 0 22px}
+.question-sheet ol{display:grid;gap:14px;padding-left:1.45rem;margin:0;font-size:1rem;line-height:1.45}
+.question-sheet li{padding-left:4px}
+.question-sheet li::marker{font:italic 1.2rem Georgia,serif;color:#80442f}
+.question-link{display:flex;align-items:center;justify-content:center;min-height:52px;margin:24px 0 12px;border-radius:32px;background:#fff6e8;color:#693822;font-weight:650}
+.question-terms{text-align:center;color:#fff3e5;font-size:14px;line-height:1.5}
+.question-terms span{display:block}
 </style>
 
 </head>
@@ -820,8 +832,21 @@ dialog{border:0;padding:0;width:min(470px,calc(100% - 26px));max-height:calc(100
 <details><summary>Как проходит онлайн-встреча?<span></span></summary><p>Достаточно телефона или компьютера с камерой и места, где вас никто не услышит. Если вы в другом часовом поясе, согласуем время заранее.</p></details>
 <details><summary>Как оплатить и выбрать время?<span></span></summary><p>Напишите мне, пришлю свободные окна и расскажу, как оплатить.</p></details>
 </div><div class="faq-actions"><p>Если вашего вопроса нет — спросите меня. Отвечу лично.</p><button class="button outline" data-book="question">Задать вопрос</button></div></section>
-<section class="final-cta" id="contact"><div class="wrap final-layout final-with-video"><div class="final-copy"><div><p class="eyebrow">Давайте познакомимся</p><h2>Начнём с <em>одной встречи</em></h2><p>Не обязательно сразу решаться на терапию. Познакомимся и посмотрим, подходит ли вам такой формат.</p></div><div class="final-actions"><button class="button cream wide" data-book="individual">Записаться на первую встречу</button><button class="button outline light wide" data-book="question">Сначала задать вопрос</button><p class="final-note">На ваши сообщения отвечаю сам.</p></div></div>
-<figure class="final-video-frame motion-media"><video class="final-video" muted loop playsinline webkit-playsinline preload="none" aria-label="Видео Максима Колесова"></video><div class="motion-fallback" aria-hidden="true"></div></figure></div></section>
+<section class="question-letter" id="contact" aria-labelledby="question-title">
+  <div class="question-inner">
+    <div class="question-sheet">
+      <h2 id="question-title">Пока сомневаетесь, <em>нужна ли встреча?</em></h2>
+      <p class="question-intro">Можно сначала просто спросить меня</p>
+      <ol>
+        <li>Расскажите в двух-трёх фразах, что происходит</li>
+        <li>Задайте один вопрос, который сейчас беспокоит</li>
+        <li>Я отвечу одним сообщением и подскажу, что делать</li>
+      </ol>
+    </div>
+    <a class="question-link" href="https://t.me/kooolesov?text=Максим%2C%20добрый%20день%21%0A%0AЯ%20бы%20хотела%20задать%20бесплатный%20вопрос" target="_blank" rel="noopener noreferrer">Спросить Максима</a>
+    <p class="question-terms"><span>Один вопрос — один бесплатный ответ.</span><span>Продолжать ли общение — решаете вы.</span></p>
+  </div>
+</section>
 </main>
 <footer class="wrap footer"><div><span class="brand-name">Максим К<span class="stress-o">о</span>лесов</span><small>Психолог · консультации онлайн</small></div><div class="footer-links"><a href="#about">Обо мне</a><a href="#prices">Стоимость</a><button class="plain" data-book="question">Связаться</button></div><p>© Максим К<span class="stress-o">о</span>лесов</p><div class="footer-documents" aria-label="Документы"><a class="doc-link" href="#document-preview" data-document="Политика конфиденциальности">Политика конфиденциальности</a><a class="doc-link" href="#document-preview" data-document="Согласие на обработку персональных данных">Согласие на обработку персональных данных</a><a class="doc-link" href="#document-preview" data-document="Договор оказания услуг">Договор оказания услуг</a></div></footer>
 <div class="mobile-bar is-hidden" aria-hidden="true" inert><button class="button outline" data-direct-question>Написать</button><button class="button solid" data-book="individual">Записаться</button></div>
@@ -930,10 +955,9 @@ aboutTabs.forEach((button,index)=>{
 // Eager, muted playback; mask the native rewind with the exact first-frame poster.
 // If Safari refuses MP4 autoplay, load the seamless animated image automatically.
 const heroVideo=document.querySelector('.hero-video');
-const finalVideo=document.querySelector('.final-video');
-if(heroVideo&&finalVideo){
+if(heroVideo){
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
- const clips=[heroVideo,finalVideo];
+ const clips=[heroVideo];
  const visible=new Set(), preparing=new WeakMap(), starting=new WeakSet();
  const framesSeen=new WeakSet(), animated=new WeakSet(), animationPending=new WeakSet(), tracking=new WeakSet();
  const rawSource=heroVideo.dataset.videoSrc;
